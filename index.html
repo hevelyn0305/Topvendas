@@ -33,8 +33,8 @@
             </ul>
 
             <div class="actions">
-                <a href="#" class="btn btn-entrar">Entrar</a>
-                <a href="#" class="btn btn-cadastrar btn-azul">Cadastrar</a>
+                <a href="login.html" class="btn btn-entrar">Entrar</a>
+                <a href="cadastro.html" class="btn btn-cadastrar btn-azul">Cadastrar</a>
             </div>
 
             <button class="hamburguer" id="btn-menu">☰</button>
@@ -80,6 +80,334 @@
             >
         </div>
     </section>
+
+            <!-- ===================== SOBRE (NOVO) ===================== -->
+        <!-- Apresenta o projeto: o que é, para quem é e quem está desenvolvendo -->
+        <section class="secao" id="sobre">
+            <div class="container">
+                <!-- Mesmo título usado nas outras seções (com a linha azul embaixo) -->
+                <h2 class="secao-titulo">Sobre a TopVendas</h2>
+
+                <!-- Grid com duas colunas: texto à esquerda, destaques à direita -->
+                <div class="sobre-conteudo">
+
+                    <!-- ========== COLUNA DA ESQUERDA: o texto ========== -->
+                    <div class="sobre-texto">
+                        <p>
+                            A TopVendas é uma plataforma com você em primeiro lugar,
+                            feita para ser intuitiva, rápida e fácil de usar. 
+                            Compre tudo que você precisa para sua casa sem nenhuma 
+                            complicação e ainda economize dinheiro.
+                        </p>
+                    </div>
+
+                    <!-- ========== COLUNA DA DIREITA: 3 destaques ========== -->
+                    <!-- Uma lista, porque são três itens do mesmo tipo -->
+                    <ul class="sobre-destaques">
+                        <li>
+                            <!-- Reaproveitamos o círculo da seção Benefícios -->
+                            <div class="beneficio-circulo"><span class="material-symbols-outlined">flag</span></div>
+                            <div>
+                                <h3>Objetivo</h3>
+                                <p>Facilitar a compra de Eletrodomésticos.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="beneficio-circulo"><span class="material-symbols-outlined">person</span></div>
+                            <div>
+                                <h3>Para quem</h3>
+                                <p>.</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== FUNCIONALIDADES ===================== -->
+        <!-- Cada cartão é um Requisito Funcional (RF) da documentação do projeto -->
+        <section class="secao" id="funcionalidades">
+            <!-- .container limita a largura, igual ao header-inner e ao hero-inner -->
+            <div class="container">
+                <h2 class="secao-titulo">Funcionalidades</h2>
+
+                <!-- A grade (Grid) que organiza os 5 cartões -->
+                <div class="cards">
+
+                    <!-- <article> = um conteúdo que faz sentido sozinho, como um cartão -->
+                    <article class="card">
+                        <span class="material-symbols-outlined card-icone">search</span>
+                        <h3>Catalogo com filtro inteligente</h3>
+                        <p>Ache o que você precisa de forma ainda mais rápida.</p>
+                    </article>
+
+                    <article class="card">
+                        <span class="material-symbols-outlined card-icone">bolt</span>
+                        <h3>Checkout Rápido e Cadastro Simplificado</h3>
+                        <p>Comece as suas compras no menor tempo possível.</p>
+                    </article>
+
+                    <article class="card">
+                        <span class="material-symbols-outlined card-icone">list_alt</span>
+                        <h3>Wishlist</h3>
+                        <p>Compare preços, especificações e mais de forma simples e rápida.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== COMO FUNCIONA (NOVO) ===================== -->
+        <!-- As 5 etapas do "Fluxo Principal: Criação de Plano de Aula" da documentação -->
+        <section class="secao" id="como-funciona">
+            <div class="container">
+                <!-- Reaproveitamos a classe do título da seção Funcionalidades -->
+                <h2 class="secao-titulo">Como funciona</h2>
+
+                <!-- Flexbox coloca as etapas e as setas lado a lado -->
+                <div class="passos">
+
+                    <div class="passo">
+                        <!-- O círculo com o ícone. O número fica "pendurado" no canto dele -->
+                        <div class="passo-circulo">
+                            <span class="passo-numero">1</span>
+                            <span class="material-symbols-outlined">groups</span>
+                        </div>
+                        <h3>Selecione a Turma</h3>
+                        <p>Escolha a turma e a disciplina que deseja planejar.</p>
+                    </div>
+
+                    <!-- A seta é só enfeite: aria-hidden="true" faz o leitor de tela pular -->
+                    <span class="seta" aria-hidden="true">→</span>
+
+                    <div class="passo">
+                        <div class="passo-circulo">
+                            <span class="passo-numero">2</span>
+                            <span class="material-symbols-outlined">description</span>
+                        </div>
+                        <h3>Defina o Conteúdo</h3>
+                        <p>Informe o tema da aula e os objetivos de aprendizagem.</p>
+                    </div>
+
+                    <span class="seta" aria-hidden="true">→</span>
+
+                    <div class="passo">
+                        <div class="passo-circulo">
+                            <span class="passo-numero">3</span>
+                            <span class="material-symbols-outlined">format_list_bulleted</span>
+                        </div>
+                        <h3>Monte a Metodologia</h3>
+                        <p>Descreva as etapas e estratégias que serão utilizadas na aula.</p>
+                    </div>
+
+                    <span class="seta" aria-hidden="true">→</span>
+
+                    <div class="passo">
+                        <div class="passo-circulo">
+                            <span class="passo-numero">4</span>
+                            <span class="material-symbols-outlined">inventory_2</span>
+                        </div>
+                        <h3>Adicione Recursos</h3>
+                        <p>Liste os materiais e recursos necessários para a aula.</p>
+                    </div>
+
+                    <span class="seta" aria-hidden="true">→</span>
+
+                    <div class="passo">
+                        <div class="passo-circulo">
+                            <span class="passo-numero">5</span>
+                            <span class="material-symbols-outlined">star</span>
+                        </div>
+                        <h3>Configure a Avaliação</h3>
+                        <p>Defina os critérios e instrumentos para avaliar o aprendizado.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== BENEFÍCIOS (NOVO) ===================== -->
+        <section class="secao" id="beneficios">
+            <div class="container">
+                <h2 class="secao-titulo">Benefícios para você</h2>
+
+                <!-- Uma lista (ul), porque são vários itens do mesmo tipo -->
+                <ul class="beneficios">
+                    <li>
+                        <div class="beneficio-circulo"><span class="material-symbols-outlined">bolt</span></div>
+                        <h3>Mais Produtividade</h3>
+                        <p>Organize sua rotina e ganhe tempo no seu dia a dia.</p>
+                    </li>
+                    <li>
+                        <div class="beneficio-circulo"><span class="material-symbols-outlined">dark_mode</span></div>
+                        <h3>Modo Escuro</h3>
+                        <p>Mais conforto visual para planejar suas aulas a qualquer hora.</p>
+                    </li>
+                    <li>
+                        <div class="beneficio-circulo"><span class="material-symbols-outlined">psychology</span></div>
+                        <h3>Menos Carga Cognitiva</h3>
+                        <p>Interface intuitiva que facilita seu trabalho e reduz a sobrecarga.</p>
+                    </li>
+                    <li>
+                        <div class="beneficio-circulo"><span class="material-symbols-outlined">cloud</span></div>
+                        <h3>Tudo em um Só Lugar</h3>
+                        <p>Centralize seus planos, atividades e turmas em uma única plataforma.</p>
+                    </li>
+                    <li>
+                        <div class="beneficio-circulo"><span class="material-symbols-outlined">verified_user</span></div>
+                        <h3>Segurança</h3>
+                        <p>Seus dados e informações protegidos com tecnologia de ponta.</p>
+                    </li>
+                </ul>
+
+                <!-- ========== CHAMADA FINAL (CTA) ========== -->
+                <!-- CTA = "Call to Action" (chamada para ação): convida o visitante a se cadastrar -->
+                <div class="cta">
+                    <div class="cta-icone"><span class="material-symbols-outlined">school</span></div>
+
+                    <div class="cta-texto">
+                        <h2>Comece a organizar suas aulas hoje</h2>
+                        <p>Crie sua conta gratuitamente e experimente o EduPlan.</p>
+                    </div>
+
+                    <!-- Reaproveitamos as classes de botão do Hero! -->
+                    <a href="cadastro.html" class="btn btn-azul">Criar conta gratuita</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== CONTATO (NOVO) ===================== -->
+        <section class="secao" id="contato">
+            <div class="container">
+                <h2 class="secao-titulo">Contato</h2>
+
+                <!-- Grid com duas colunas: informações à esquerda, formulário à direita -->
+                <div class="contato-conteudo">
+
+                    <!-- ========== COLUNA DA ESQUERDA: informações ========== -->
+                    <div class="contato-info">
+                        <h3>Fale com a gente</h3>
+                        <p>Tem uma dúvida, sugestão ou quer testar o EduPlan na sua escola? Envie uma mensagem!</p>
+
+                        <ul class="contato-lista">
+                            <li>
+                                <span class="material-symbols-outlined">mail</span>
+                                contato@eduplan.com.br
+                            </li>
+                            <li>
+                                <span class="material-symbols-outlined">call</span>
+                                (11) 99999-9999
+                            </li>
+                            <li>
+                                <span class="material-symbols-outlined">schedule</span>
+                                Segunda a sexta, das 8h às 17h
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- ========== COLUNA DA DIREITA: o formulário ========== -->
+                    <!-- <form> agrupa os campos. O id serve para o JavaScript encontrar o formulário -->
+                    <form class="contato-form" id="form-contato">
+
+                        <!-- O "for" do <label> precisa ser IGUAL ao "id" do campo.
+                             Assim, clicar no texto já coloca o cursor dentro do campo -->
+                        <label for="nome">Nome</label>
+                        <!-- "required" = campo obrigatório. O navegador não deixa enviar vazio -->
+                        <input type="text" id="nome" placeholder="Seu nome" required>
+
+                        <label for="email">E-mail</label>
+                        <!-- type="email" faz o navegador conferir se tem @ e formato de e-mail -->
+                        <input type="email" id="email" placeholder="seu@email.com" required>
+
+                        <label for="mensagem">Mensagem</label>
+                        <!-- <textarea> é um campo de texto com várias linhas -->
+                        <textarea id="mensagem" rows="5" placeholder="Escreva sua mensagem" required></textarea>
+
+                        <!-- type="submit" = este botão ENVIA o formulário.
+                             Reaproveitamos as classes de botão do Hero -->
+                        <button type="submit" class="btn btn-primario btn-grande">Enviar mensagem</button>
+
+                        <!-- Parágrafo vazio: o JavaScript escreve aqui o aviso de "mensagem enviada" -->
+                        <p class="form-aviso" id="form-aviso"></p>
+                    </form>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================== FOOTER / RODAPÉ (NOVO) ===================== -->
+    <!-- <footer> é a tag semântica do rodapé. Ele fica FORA do <main>,
+         porque não é o conteúdo principal da página -->
+    <footer class="footer">
+        <!-- Reaproveitamos o .container para alinhar com o resto da página -->
+        <div class="container footer-colunas">
+
+            <!-- Coluna 1: logo e descrição -->
+            <div class="footer-sobre">
+                <a href="#inicio" class="footer-logo">
+                    <img src="./assets/image.png" alt="Logo do Eduplan">
+                    <span>EDUPLAN</span>
+                </a>
+                <p>Plataforma completa para planejamento pedagógico e gestão de turmas.</p>
+            </div>
+
+            <!-- Coluna 2: links para as seções desta página.
+                 O href="#id" leva até a seção que tem aquele id -->
+            <div>
+                <h3>Navegação</h3>
+                <ul class="footer-links">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#funcionalidades">Recursos</a></li>
+                    <li><a href="#como-funciona">Como Funciona</a></li>
+                    <li><a href="#beneficios">Benefícios</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </div>
+
+            <!-- Coluna 3: páginas que ainda não existem (por isso href="#") -->
+            <div>
+                <h3>Suporte</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Central de Ajuda</a></li>
+                    <li><a href="#contato">Fale Conosco</a></li>
+                    <li><a href="#">Tutoriais</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Privacidade</a></li>
+                </ul>
+            </div>
+
+            <!-- Coluna 4: contato.
+                 <address> é a tag semântica para informações de contato -->
+            <address class="footer-contato">
+                <h3>Contato</h3>
+
+                <!-- "mailto:" abre o programa de e-mail; "tel:" liga no celular -->
+                <a href="mailto:contato@eduplan.com.br">
+                    <span class="material-symbols-outlined">mail</span>
+                    contato@eduplan.com.br
+                </a>
+                <a href="tel:+5511999999999">
+                    <span class="material-symbols-outlined">call</span>
+                    (11) 99999-9999
+                </a>
+
+                <!-- Redes sociais. Troquem o "#" pelo endereço real quando existir -->
+                <div class="footer-redes">
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">YouTube</a>
+                </div>
+            </address>
+        </div>
+
+        <!-- Faixa de baixo com o copyright.
+             O ano fica vazio: o JavaScript escreve o ano atual dentro do <span id="ano"> -->
+        <div class="footer-copyright">
+            <p>© <span id="ano"></span> EduPlan. Todos os direitos reservados.</p>
+        </div>
+    </footer>
 
     <script src="script.js"></script>
 </body>

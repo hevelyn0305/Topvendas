@@ -1,3 +1,4 @@
+
 :root {
     --cinza-escuro: #2B3A4A;
     --branco: #F4F6F8;
@@ -15,20 +16,16 @@
     /* bg = backgrond */
     --fundo: var(--branco);
     --borda: var(--cinza-escuro);
+    --fundo-suave: rgb(249, 251, 253);
     --etiqueta: rgb(200, 220, 255);
     --btn-hover: rgb(225, 225, 240);
 }
 
-/*
-"*" = tudo
-:hover = mouse passar encima
-*/
 
 * {
-    
     box-sizing: border-box;
 
-   
+    /* Reseta o espaçamento padrão do navegador */
     margin: 0; 
     padding: 0;
 }
@@ -40,12 +37,13 @@
     width: 1em;
     overflow: hidden;
     white-space: nowrap;
-    flex-shrink: 0;
+    flex-shrink: 0; /* O ícone nunca encolhe dentro de um flex */
     margin-right: 4px;
 }
 
 body {
 
+    /* Configurações de Fonte */
     font-family: "Jetbrains Mono", monospace;
     color: var(--texto);
 
@@ -53,36 +51,46 @@ body {
 }
 
 .header {
-    
+    /* Sticky = header grudado */
     position: sticky;
 
+     /* sem espaço entre header e topo da página */
     top: 0;
 
+    /* Camada, maior = aparece em frente de mais coisa */
     z-index: 100;
 
+    /* Cor de fundo */
     background-color: var(--fundo);
 
+    /* Borda inferior */
     border-bottom: 2px solid var(--borda);
 }
 
 .header-inner {
 
+    /* largura máxima */
     max-width: 1200px;
 
+    /* margem 0 vertical e "auto" horizontal */
     margin: 0 auto;
 
+    /* espaço interno: 0 em cima/baixo e 24px nas laterais */
     padding: 0 24px;
 
+    /* Aplicação do Flexbox */
 
-    display: flex; 
+    display: flex; /* Transforma essa div em um "container flexivel". Isso é o que permite colocar logo, menu e botões um do lado do outro */
 
-    align-items: center;
+    align-items: center; /* Alinha os itens no CENTRO verticalmente dentro do header */
 
+    /* Distribui os itens: o primeiro cola na esquerda, o último cola na direita, e sobra espaço entre eles */
     justify-content: space-between;
 
-    gap: 24px;
-
+    gap: 24px; /* Espaço mínimo entre os itens (logo, menu e botões) */
 }
+
+/* Logo */
 
 .logo {
     display: flex;
@@ -92,21 +100,26 @@ body {
     font-weight: 800;
     color: var(--texto);
 
+    /* tira sublinhado de link */
     text-decoration: none;
 }
 
 .logo img {
+    /* largura da img da logo, e altura tbm, proporção mantida por padrão */
     width: 80px;
 }
 
+/* Menu de navegação */
 
 .nav {
     display: flex;
     align-items: center;
     gap: 32px;
 
+    /* sem bolinhas, etc... de lista */
     list-style: none;
 
+    /* Zera espaçamentos padrão que o navegador aplica em listas */
     margin: 0;
     padding: 0;
 }
@@ -117,10 +130,13 @@ body {
     font-size: 15px;
     font-weight: 500;
 
+    /* alargada vertical para aumentar a "colisão" dos links */
     padding: 6px 0;
 
+    /* transição */
     transition: color .2s ease;
 
+    /* sem quebra de linha */
     white-space: nowrap;
 }
 
@@ -130,6 +146,7 @@ body {
     font-weight: 600;
 }
 
+/* Botões (Entrar / Cadastrar ) */
 
 .actions {
     display: flex;
@@ -137,17 +154,19 @@ body {
     gap: 12px;
 }
 
+/* btn = botão, genérico */ 
 
 .btn {
     font-family: inherit;
     font-size: 14px;
     font-weight: 600;
-    border-radius: 8px; 
+    border-radius: 8px; /* Arredonda os cantos do botão */
     padding: 12px 19px;
     cursor: pointer;
     border: 1px solid transparent;
     text-decoration: none;
 
+    /* Centralizam o texto dentro do botão, tanto na horizontal quanto na vertical */
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -157,6 +176,7 @@ body {
     transform: scale(1.1);
 }
 
+/* botões específicos */
 
 .btn-entrar {
     background-color: var(--branco);
@@ -188,7 +208,7 @@ body {
 
 .hero {
     background-color: var(--cinza-clarinho);
-    padding: 64px 0 80px;
+    padding: 64px 0 80px; /* 64px emcima, 0 nas laterais, 80px embaixo */
     border-bottom: 2px solid var(--borda);
 }
 
@@ -198,6 +218,7 @@ body {
     padding: 0 24px;
 
     display: grid;
+    /* "fr" = fração do espaço disponível */
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
     align-items: center;
     gap: 48px;
@@ -209,8 +230,8 @@ body {
     color: var(--azul-escuro);
     font-size: 12px;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    text-transform: uppercase; /* Deixa o texto em MAIÚSCULAS */
+    letter-spacing: 0.5px; /* Um pouco mais de espaço entre as letras */
     padding: 6px 12px;
     border-radius: 6px;
 }
@@ -224,6 +245,7 @@ body {
     word-break: keep-all;
     white-space: pre-wrap;
 
+    /* separar da etiqueta e descrição */
     margin: 25px 0 10px 0;
 }
 
@@ -236,6 +258,7 @@ body {
     line-height: 1.5;
     color: var(--texto-secundario);
 
+    /* largura máxima */
     max-width: 440px;
 }
 
@@ -259,8 +282,10 @@ body {
     font-size: 15px;
 }
 
+/* Vantagens */
 
 .hero-vantagens {
+    /* sem marcadores de lista */
     list-style: none;
 
     display: flex;
@@ -269,18 +294,23 @@ body {
     border-radius: 10px;
     padding: 14px 0;
 
+    /* largura máxima */
     max-width: 470px;
 }
 
 .hero-vantagens li {
+     /* Os 3 tens dividem a largura igualmente */
     flex: 1;
     display: flex;
 
+    /* alinhado no centro */
     align-items: center;
 
+    /* espaço entre itens */
     gap: 10px;
     padding: 0 14px;
 
+    /* configuração do texto */
     font-size: 12px;
     line-height: 1.4;
     color: var(--texto-secundario);
@@ -296,6 +326,7 @@ body {
 }
 
 .hero-imagem {
+    /* a imagem ocupa todo o espaço que ela consegue */
     width: 100%;
     height: auto;
     display: block;
@@ -331,6 +362,7 @@ body {
         display: none;
     }
 
+    /* Classe que o JavaScript vai adicionar/remover para mostrar o menu */
     .nav.ativo {
         display: flex;
         margin: 30px 0;
@@ -378,5 +410,854 @@ body {
         scale: 1.08;
         margin-bottom: 20px;
         order: -1;
+    }
+}
+
+section {
+    scroll-margin-top: 90px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.secao {
+    padding: 48px 0;
+    background-color: var(--fundo-suave);
+    border-bottom: var(--borda);
+}
+
+.secao-titulo {
+    text-align: center;
+    font-size: 34px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+/* A linha azul embaixo do título.
+   ::after cria um "elemento extra" logo depois do conteúdo do título,
+   sem precisar escrever nada no HTML */
+.secao-titulo::after {
+    content: "";          /* Obrigatório no ::after, mesmo vazio */
+    display: block;       /* Faz a linha ficar embaixo do texto */
+    width: 64px;
+    height: 3px;
+    background-color: var(--azul);
+    margin: 10px auto 0;  /* 12px em cima; "auto" nas laterais centraliza a linha */
+    border-radius: 2px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* repeat(5, 1fr) = "1fr 1fr 1fr 1fr 1fr" */
+    gap: 20px;
+}
+
+.card {
+    background-color: var(--fundo-suave);
+    border: 1.5px solid var(--azul);
+    border-radius: 12px;
+    padding: 32px 20px;
+    text-align: center;
+    transition: transform .2s ease, box-shadow .2s ease; /* Animação suave no hover */
+}
+
+/* Ao passar o mouse, o cartão "sobe" um pouquinho e ganha sombra */
+.card:hover {
+    transform: translateY(-4px); /* Move 4px para cima */
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+}
+
+/* Ícone grande e azul no topo do cartão */
+.card-icone {
+    font-size: 48px;
+    color: var(--azul-escuro);
+    margin-bottom: 16px;
+}
+
+.card h3 {
+    font-size: 16px;
+    color: var(--azul-marinho);
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--texto-secundario);
+}
+
+/* =====================================================================
+   COMO FUNCIONA (NOVO)
+   ===================================================================== */
+
+/* Flexbox: etapas e setas lado a lado, numa linha só */
+.passos {
+    display: flex;
+    align-items: flex-start; /* Alinha tudo pelo topo */
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/* Cada etapa ocupa a mesma largura (flex: 1) e tem o texto centralizado */
+.passo {
+    flex: 1;
+    text-align: center;
+}
+
+/* O círculo claro com o ícone dentro */
+.passo-circulo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;            /* 50% = círculo perfeito */
+    background-color: var(--fundo-suave);
+    border: 1px solid var(--cor-borda);
+    color: var(--azul-escuro);
+    margin: 0 auto 16px;           /* "auto" nas laterais centraliza o círculo */
+
+    /* Flexbox de novo, agora para centralizar o ícone dentro do círculo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* "relative" vira o ponto de referência para o número (logo abaixo) */
+    position: relative;
+}
+
+.passo-circulo .material-symbols-outlined {
+    font-size: 32px;
+}
+
+/* O número azul no canto de cima, à esquerda, do círculo.
+   "absolute" tira o elemento do fluxo normal e posiciona pelo
+   elemento "relative" mais próximo (o .passo-circulo) */
+.passo-numero {
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: var(--azul-escuro);
+    color: #FFF;
+    font-size: 13px;
+    font-weight: 700;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.passo h3 {
+    font-size: 15px;
+    color: var(--azul-marinho);
+    margin-bottom: 8px;
+}
+
+.passo p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--texto-secundario);
+    max-width: 200px;
+    margin: 0 auto;
+}
+
+/* A seta entre as etapas, na altura do meio do círculo */
+.seta {
+    font-size: 28px;
+    color: #94A3B8;
+    margin-top: 22px;
+}
+
+/* =====================================================================
+   BENEFÍCIOS (NOVO)
+   ===================================================================== */
+
+/* Grid com 5 colunas, igual aos cartões de Funcionalidades */
+.beneficios {
+    list-style: none; /* Tira as bolinhas da lista */
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin-bottom: 48px;
+}
+
+.beneficios li {
+    text-align: center;
+    padding: 0 20px;
+}
+
+/* Linha divisória entre os itens: o mesmo truque "li + li" do Hero */
+.beneficios li + li {
+    border-left: 1px solid var(--cor-borda);
+}
+
+/* Círculo azul bem clarinho em volta do ícone (mesma ideia do .passo-circulo) */
+.beneficio-circulo {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: var(--fundo-suave);
+    color: var(--azul-escuro);
+    margin: 0 auto 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.beneficio-circulo .material-symbols-outlined {
+    font-size: 32px;
+}
+
+.beneficios h3 {
+    font-size: 15px;
+    color: var(--azul-marinho);
+    margin-bottom: 8px;
+}
+
+.beneficios p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--texto-secundario);
+}
+
+/* =====================================================================
+   CHAMADA FINAL - CTA (NOVO)
+   ===================================================================== */
+
+/* Caixa azul clarinha com ícone, texto e botão lado a lado (Flexbox) */
+.cta {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    background-color: var(--fundo-suave);
+    border: 1px solid var(--azul-claro);
+    border-radius: 12px;
+    padding: 32px 48px;
+}
+
+/* Quadrado azul com o ícone de capelo */
+.cta-icone {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    background-color: var(--azul-escuro);
+    color: #FFF;
+    flex-shrink: 0; /* O quadrado nunca encolhe */
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cta-icone .material-symbols-outlined {
+    font-size: 36px;
+}
+
+/* O texto ocupa todo o espaço do meio, empurrando o botão para a direita */
+.cta-texto {
+    flex: 1;
+}
+
+.cta-texto h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--azul-marinho);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.cta-texto p {
+    color: var(--texto-secundario);
+}
+
+/* ---------- Como Funciona, Benefícios e CTA no tablet e celular ---------- */
+
+/* Tablet: as etapas e os benefícios ficam um embaixo do outro */
+@media (max-width: 1024px) {
+    .passos {
+        flex-direction: column; /* Coluna em vez de linha */
+        align-items: center;
+        gap: 32px;
+    }
+
+    /* Em coluna, as setas para o lado não fazem sentido: escondemos */
+    .seta {
+        display: none;
+    }
+
+    .beneficios {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px 0; /* 32px entre as linhas, 0 entre as colunas */
+    }
+
+    /* Sem divisória lateral quando os itens quebram de linha */
+    .beneficios li + li {
+        border-left: none;
+    }
+}
+
+/* Celular */
+@media (max-width: 768px) {
+    .beneficios {
+        grid-template-columns: 1fr;
+    }
+
+    /* CTA em coluna e centralizado */
+    .cta {
+        flex-direction: column;
+        text-align: center;
+        padding: 32px 24px;
+        gap: 20px;
+    }
+
+    .cta-texto h2 {
+        font-size: 18px;
+    }
+
+    .cta .btn {
+        width: 100%; /* Botão ocupa toda a largura */
+    }
+}
+
+
+/* =====================================================================
+   FOOTER / RODAPÉ (NOVO)
+   ===================================================================== */
+
+.footer {
+    background-color: var(--fundo-suave);
+    border-top: 1px solid var(--cor-borda);
+    font-size: 14px;
+    color: var(--texto-secundario);
+}
+
+/* Grid com 4 colunas. A primeira (logo) é um pouco mais larga */
+.footer-colunas {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 32px;
+    padding-top: 48px;
+    padding-bottom: 40px;
+}
+
+/* Logo do rodapé: imagem e nome lado a lado */
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.footer-logo img {
+    width: 48px;
+}
+
+/* A cor vai no <span>, porque a regra ".footer a" (mais abaixo) é mais
+   específica que ".footer-logo" e deixaria o nome cinza */
+.footer-logo span {
+    color: var(--azul-marinho);
+}
+
+.footer-sobre p {
+    max-width: 280px;
+    line-height: 1.5;
+}
+
+/* Títulos das colunas (Navegação, Suporte, Contato) */
+.footer h3 {
+    font-size: 14px;
+    color: var(--azul-marinho);
+    margin-bottom: 12px;
+}
+
+/* Listas de links: sem bolinhas e um embaixo do outro */
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+/* Todos os links do rodapé: sem sublinhado e na cor do texto */
+.footer a {
+    color: var(--texto-secundario);
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.footer a:hover {
+    color: var(--azul-escuro);
+}
+
+/* <address> deixa o texto em itálico por padrão; aqui voltamos ao normal */
+.footer-contato {
+    font-style: normal;
+}
+
+/* E-mail e telefone: ícone e texto lado a lado */
+.footer-contato > a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.footer-contato .material-symbols-outlined {
+    color: var(--azul-marinho);
+}
+
+/* Redes sociais: pequenos botões com borda */
+.footer-redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.footer-redes a {
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    padding: 6px 10px;
+    background-color: var(--cor-fundo);
+}
+
+/* Faixa do copyright, com uma linha em cima */
+.footer-copyright {
+    border-top: 1px solid var(--cor-borda);
+    text-align: center;
+    font-size: 13px;
+    padding: 16px 24px;
+}
+
+/* ---------- Rodapé no tablet e celular ---------- */
+
+/* Tablet: 2 colunas */
+@media (max-width: 1024px) {
+    .footer-colunas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Celular: 1 coluna */
+@media (max-width: 768px) {
+    .footer-colunas {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
+
+/* =====================================================================
+   SOBRE (NOVO)
+   ===================================================================== */
+
+/* Grid com 2 colunas: o texto (esquerda) é um pouco maior que os destaques */
+.sobre-conteudo {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: center; /* Centraliza as duas colunas na vertical */
+}
+
+.sobre-texto p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--texto-secundario);
+    margin-bottom: 16px; /* Espaço entre um parágrafo e outro */
+}
+
+/* <strong> = texto em negrito. Aqui também deixamos na cor do título */
+.sobre-texto strong {
+    color: var(--azul-marinho);
+}
+
+/* Lista dos 3 destaques: sem bolinhas e um embaixo do outro */
+.sobre-destaques {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Cada destaque é um cartão com o círculo do ícone ao lado do texto */
+.sobre-destaques li {
+    display: flex;          /* Ícone e texto lado a lado */
+    align-items: center;
+    gap: 16px;
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    padding: 16px 20px;
+}
+
+/* O .beneficio-circulo tem "margin: 0 auto 16px" (para ficar centralizado lá em Benefícios).
+   Aqui ele fica ao lado do texto, então zeramos a margem e impedimos que encolha */
+.sobre-destaques .beneficio-circulo {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.sobre-destaques h3 {
+    font-size: 16px;
+    color: var(--azul-marinho);
+    margin-bottom: 4px;
+}
+
+.sobre-destaques p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--texto-secundario);
+}
+
+/* =====================================================================
+   CONTATO (NOVO)
+   ===================================================================== */
+
+/* Grid com 2 colunas: informações (esquerda) e formulário (direita, maior) */
+.contato-conteudo {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 48px;
+    align-items: start; /* As duas colunas começam no topo */
+}
+
+.contato-info h3 {
+    font-size: 20px;
+    color: var(--azul-marinho);
+    margin-bottom: 8px;
+}
+
+.contato-info p {
+    line-height: 1.6;
+    color: var(--texto-secundario);
+    margin-bottom: 24px;
+}
+
+/* Lista de contatos: ícone + texto lado a lado */
+.contato-lista {
+    list-style: none;
+}
+
+.contato-lista li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    color: var(--texto-principal);
+}
+
+.contato-lista .material-symbols-outlined {
+    color: var(--azul-escuro);
+    font-size: 24px;
+}
+
+/* O formulário é um cartão branco com os campos um embaixo do outro */
+.contato-form {
+    display: flex;
+    flex-direction: column; /* Um campo embaixo do outro */
+    gap: 8px;
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    padding: 32px;
+}
+
+.contato-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--azul-marinho);
+    margin-top: 8px;
+}
+
+/* A vírgula aplica a MESMA regra para os dois seletores: input e textarea */
+.contato-form input,
+.contato-form textarea {
+    font-family: inherit;   /* Usa a mesma fonte do site (o navegador usaria outra) */
+    font-size: 15px;
+    padding: 12px 14px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    resize: vertical;       /* O textarea só pode ser esticado para baixo */
+}
+
+/* :focus = quando o campo está selecionado (com o cursor dentro) */
+.contato-form input:focus,
+.contato-form textarea:focus {
+    outline: 2px solid var(--azul-escuro);
+    border-color: transparent;
+}
+
+.contato-form button {
+    margin-top: 16px;
+}
+
+/* Aviso que aparece depois de enviar (o texto vem do JavaScript) */
+.form-aviso {
+    color: var(--verde-escuro);
+    font-weight: 600;
+    text-align: center;
+}
+
+/* ---------- Sobre e Contato no tablet e celular ---------- */
+
+/* Tablet: as duas colunas viram uma só (uma embaixo da outra) */
+@media (max-width: 1024px) {
+    .sobre-conteudo,
+    .contato-conteudo {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+}
+
+/* Celular: menos espaço interno no formulário */
+@media (max-width: 768px) {
+    .contato-form {
+        padding: 24px 20px;
+    }
+}
+
+
+/* =====================================================================
+   LOGIN E CADASTRO (NOVO) — usado em login.html e cadastro.html
+   ===================================================================== */
+
+/* A tela é dividida em 2 colunas iguais e ocupa, no mínimo, a altura toda da janela.
+   100vh = 100% da altura da tela ("vh" = viewport height) */
+.acesso {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+/* ---------- Painel azul da esquerda ---------- */
+
+.acesso-painel {
+    background-color: var(--azul-escuro);
+    color: #FFF;
+    padding: 48px;
+
+    /* Flexbox em coluna: logo, título, texto e lista um embaixo do outro,
+       centralizados na vertical */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+}
+
+.acesso-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #FFF;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 24px;
+}
+
+.acesso-logo .material-symbols-outlined {
+    font-size: 32px;
+}
+
+.acesso-painel h2 {
+    font-size: 36px;
+    line-height: 1.15;
+    font-weight: 800;
+    max-width: 420px;
+}
+
+.acesso-painel p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--azul-claro);
+    max-width: 420px;
+}
+
+.acesso-vantagens {
+    list-style: none;
+    margin-top: 16px;
+}
+
+.acesso-vantagens li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+/* ---------- Área do formulário (direita) ---------- */
+
+.acesso-conteudo {
+    background-color: var(--fundo-suave);
+    padding: 80px 24px 40px; /* Mais espaço em cima, para o link "Voltar" não encostar no cartão */
+
+    /* Centraliza o cartão do formulário no meio da área */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative; /* Referência para o link "Voltar" (posição absoluta) */
+}
+
+/* "Voltar ao início" preso no canto de cima, à esquerda */
+.acesso-voltar {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--texto-secundario);
+    text-decoration: none;
+}
+
+.acesso-voltar:hover {
+    color: var(--azul-escuro);
+}
+
+/* O cartão branco com o formulário */
+.acesso-card {
+    width: 100%;
+    max-width: 420px; /* Não fica largo demais em telas grandes */
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: 16px;
+    padding: 40px 32px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.acesso-card h1 {
+    font-size: 28px;
+    color: var(--azul-marinho);
+}
+
+.acesso-subtitulo {
+    color: var(--texto-secundario);
+    margin-bottom: 24px;
+}
+
+/* ---------- Campos do formulário (mesma ideia do formulário de Contato) ---------- */
+
+.acesso-form {
+    display: flex;
+    flex-direction: column; /* Um campo embaixo do outro */
+    gap: 6px;
+}
+
+.acesso-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--azul-marinho);
+    margin-top: 10px;
+}
+
+/* A mesma regra para input, select (lista de opções) */
+.acesso-form input,
+.acesso-form select {
+    font-family: inherit;
+    font-size: 15px;
+    padding: 12px 14px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    background-color: var(--cor-fundo);
+    width: 100%;
+}
+
+.acesso-form input:focus,
+.acesso-form select:focus {
+    outline: 2px solid var(--azul-escuro);
+    border-color: transparent;
+}
+
+/* Linha "Lembrar de mim" + "Esqueci minha senha" */
+.acesso-opcoes {
+    display: flex;
+    justify-content: space-between; /* Um em cada ponta */
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.acesso-opcoes a,
+.acesso-trocar a,
+.checkbox a {
+    color: var(--azul-escuro);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.acesso-opcoes a:hover,
+.acesso-trocar a:hover,
+.checkbox a:hover {
+    text-decoration: underline;
+}
+
+/* Checkbox e texto lado a lado */
+.acesso-form .checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+    color: var(--texto-secundario);
+}
+
+/* O checkbox não pode ficar com width: 100% como os outros campos */
+.acesso-form .checkbox input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--azul-escuro); /* Cor da caixinha quando marcada */
+}
+
+.acesso-form button[type="submit"] {
+    margin-top: 16px;
+}
+
+/* "Ainda não tem conta? Cadastre-se" */
+.acesso-trocar {
+    text-align: center;
+    font-size: 14px;
+    color: var(--texto-secundario);
+    margin-top: 24px;
+}
+
+/* ---------- Login e Cadastro no celular ---------- */
+
+@media (max-width: 900px) {
+    /* Só uma coluna: o formulário */
+    .acesso {
+        grid-template-columns: 1fr;
+    }
+
+    /* O painel azul some no celular */
+    .acesso-painel {
+        display: none;
+    }
+
+    /* O "Voltar" deixa de ser absoluto e fica em cima do cartão */
+    .acesso-voltar {
+        position: static;
+        align-self: flex-start;
+        margin-bottom: 24px;
+    }
+
+    .acesso-conteudo {
+        justify-content: flex-start;
+        padding-top: 32px;
+    }
+
+    .acesso-card {
+        padding: 32px 20px;
     }
 }
